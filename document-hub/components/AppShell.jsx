@@ -137,11 +137,34 @@ const CSS = `
 .dh-toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:11px 18px; border-radius:9px; font-size:13px; z-index:60; box-shadow:0 8px 24px rgba(0,0,0,0.25); display:flex; align-items:center; gap:8px;}
 .dh-viewer-note{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); background:var(--paper); border:1px solid var(--line); padding:6px 10px; border-radius:7px;}
 
-.dh-login-wrap{display:flex; align-items:center; justify-content:center; height:100vh; width:100%; background:linear-gradient(135deg,var(--paper) 0%,var(--blue-bg) 100%); font-family:'Inter',sans-serif;}
-.dh-login-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:34px 32px; width:100%; max-width:380px; box-shadow:0 10px 40px rgba(15,30,61,0.12);}
-.dh-login-mark{width:44px;height:44px;border-radius:11px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.dh-login-wrap{display:flex; height:100vh; width:100%; font-family:'Inter',sans-serif; background:var(--card);}
+.dh-login-brand-panel{
+  flex:1; min-width:0; position:relative; overflow:hidden;
+  background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 55%,var(--ink-3) 100%);
+  color:#fff; display:flex; flex-direction:column; justify-content:center; padding:60px;
+}
+.dh-login-brand-panel::before{
+  content:''; position:absolute; top:-120px; right:-120px; width:340px; height:340px;
+  border-radius:50%; background:rgba(255,255,255,0.06);
+}
+.dh-login-brand-panel::after{
+  content:''; position:absolute; bottom:-160px; left:-100px; width:400px; height:400px;
+  border-radius:50%; background:rgba(255,255,255,0.05);
+}
+.dh-login-brand-mark{width:52px;height:52px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:28px; position:relative; z-index:1;}
+.dh-login-brand-title{font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; line-height:1.25; max-width:440px; position:relative; z-index:1;}
+.dh-login-brand-sub{font-size:14.5px; color:rgba(255,255,255,0.65); margin-top:14px; max-width:380px; line-height:1.6; position:relative; z-index:1;}
+.dh-login-feature-list{margin-top:40px; display:flex; flex-direction:column; gap:16px; position:relative; z-index:1;}
+.dh-login-feature{display:flex; align-items:center; gap:12px; font-size:13.5px; color:rgba(255,255,255,0.85);}
+.dh-login-feature-icon{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dh-login-form-panel{width:440px; flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:40px; background:var(--paper);}
+.dh-login-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:36px 34px; width:100%; max-width:360px; box-shadow:0 10px 40px rgba(15,30,61,0.06);}
 .dh-login-title{font-family:'Archivo',sans-serif; font-weight:800; font-size:20px; margin-bottom:4px; color:var(--ink);}
 .dh-login-sub{font-size:13px; color:var(--muted); margin-bottom:22px;}
+@media (max-width: 860px){
+  .dh-login-brand-panel{display:none;}
+  .dh-login-form-panel{width:100%;}
+}
 .dh-demo-creds{background:var(--paper); border-radius:8px; padding:10px 12px; font-size:11.5px; color:var(--muted); margin-top:16px; line-height:1.6;}
 
 .dh-confirm-icon{width:44px;height:44px;border-radius:10px; background:var(--danger-bg); color:var(--danger-text); display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
@@ -214,23 +237,48 @@ function LoginScreen({ onLogin }) {
   return (
     <div className="dh-login-wrap">
       <style>{CSS}</style>
-      <form className="dh-login-card" onSubmit={handleSubmit}>
-        <div className="dh-login-mark"><Folder size={20} color="#fff" /></div>
-        <div className="dh-login-title">SMME Team Document Vault</div>
-        <div className="dh-login-sub">Sign in to access your team's documents.</div>
-        {error && <div className="dh-error">{error}</div>}
-        <label className="dh-field-label">Username</label>
-        <input className="dh-input" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="juan.admin" autoFocus />
-        <label className="dh-field-label">Password</label>
-        <input className="dh-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
-        <button className="dh-btn dh-btn-dark" type="submit" style={{ width: "100%", justifyContent: "center" }} disabled={busy}>
-          {busy ? "Signing in..." : "Sign in"}
-        </button>
-        <div className="dh-demo-creds">
-          <b>Demo accounts</b> (password: <span className="dh-mono">password123</span>)<br />
-          juan.admin — Admin · maria.editor — Editor · jose.viewer — Viewer
+
+      <div className="dh-login-brand-panel">
+        <div className="dh-login-brand-mark"><Folder size={24} color="#0B2A6B" /></div>
+        <div className="dh-login-brand-title">SMME Team<br />Document Vault</div>
+        <div className="dh-login-brand-sub">
+          One organized place for your team's files — folders, uploads, and approvals,
+          all in one secure workspace.
         </div>
-      </form>
+        <div className="dh-login-feature-list">
+          <div className="dh-login-feature">
+            <div className="dh-login-feature-icon"><Folder size={16} /></div>
+            Nested folders with color-coded organization
+          </div>
+          <div className="dh-login-feature">
+            <div className="dh-login-feature-icon"><Shield size={16} /></div>
+            Role-based access for Admins, Editors, and Viewers
+          </div>
+          <div className="dh-login-feature">
+            <div className="dh-login-feature-icon"><FileText size={16} /></div>
+            Instant preview, download, and print for every file
+          </div>
+        </div>
+      </div>
+
+      <div className="dh-login-form-panel">
+        <form className="dh-login-card" onSubmit={handleSubmit}>
+          <div className="dh-login-title">Welcome back</div>
+          <div className="dh-login-sub">Sign in to access your team's documents.</div>
+          {error && <div className="dh-error">{error}</div>}
+          <label className="dh-field-label">Username</label>
+          <input className="dh-input" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="juan.admin" autoFocus />
+          <label className="dh-field-label">Password</label>
+          <input className="dh-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+          <button className="dh-btn dh-btn-dark" type="submit" style={{ width: "100%", justifyContent: "center" }} disabled={busy}>
+            {busy ? "Signing in..." : "Sign in"}
+          </button>
+          <div className="dh-demo-creds">
+            <b>Demo accounts</b> (password: <span className="dh-mono">password123</span>)<br />
+            juan.admin — Admin · maria.editor — Editor · jose.viewer — Viewer
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
