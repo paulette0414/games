@@ -1,6 +1,10 @@
 import { scryptSync, randomBytes, randomUUID } from "crypto";
 import { createClient } from "@libsql/client";
 import { put } from "@vercel/blob";
+import dotenv from "dotenv";
+
+dotenv.config({ path: ".env.local", quiet: true });
+dotenv.config({ quiet: true }); // also load .env as a fallback, without overriding .env.local values
 
 function hashPassword(password) {
   const salt = randomBytes(16).toString("hex");
