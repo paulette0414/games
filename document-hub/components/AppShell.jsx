@@ -267,11 +267,7 @@ function LoginScreen({ onLogin }) {
           <button className="dh-btn dh-btn-dark" type="submit" style={{ width: "100%", justifyContent: "center" }} disabled={busy}>
             {busy ? "Signing in..." : "Sign in"}
           </button>
-          <div className="dh-demo-creds">
-            <b>Demo accounts</b> (password: <span className="dh-mono">password123</span>)<br />
-            juan.admin — Admin · maria.editor — Editor · jose.viewer — Viewer
-          </div>
-        </form>
+          </form>
       </div>
     </div>
   );
