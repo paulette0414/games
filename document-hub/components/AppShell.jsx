@@ -140,23 +140,15 @@ const CSS = `
 .dh-login-wrap{display:flex; height:100vh; width:100%; font-family:'Inter',sans-serif; background:var(--card);}
 .dh-login-brand-panel{
   flex:1; min-width:0; position:relative; overflow:hidden;
-  background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 55%,var(--ink-3) 100%);
+  background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%);
   color:#fff; display:flex; flex-direction:column; justify-content:center; padding:60px;
 }
-.dh-login-brand-panel::before{
-  content:''; position:absolute; top:-120px; right:-120px; width:340px; height:340px;
-  border-radius:50%; background:rgba(255,255,255,0.06);
-}
-.dh-login-brand-panel::after{
-  content:''; position:absolute; bottom:-160px; left:-100px; width:400px; height:400px;
-  border-radius:50%; background:rgba(255,255,255,0.05);
-}
 .dh-login-brand-mark{width:52px;height:52px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:28px; position:relative; z-index:1;}
-.dh-login-brand-title{font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; line-height:1.25; max-width:440px; position:relative; z-index:1;}
-.dh-login-brand-sub{font-size:14.5px; color:rgba(255,255,255,0.65); margin-top:14px; max-width:380px; line-height:1.6; position:relative; z-index:1;}
+.dh-login-brand-title{font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; line-height:1.25; max-width:440px; position:relative; z-index:1; color:#fff;}
+.dh-login-brand-sub{font-size:14.5px; color:rgba(255,255,255,0.8); margin-top:14px; max-width:380px; line-height:1.6; position:relative; z-index:1;}
 .dh-login-feature-list{margin-top:40px; display:flex; flex-direction:column; gap:16px; position:relative; z-index:1;}
-.dh-login-feature{display:flex; align-items:center; gap:12px; font-size:13.5px; color:rgba(255,255,255,0.85);}
-.dh-login-feature-icon{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dh-login-feature{display:flex; align-items:center; gap:12px; font-size:13.5px; color:#fff;}
+.dh-login-feature-icon{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .dh-login-form-panel{width:440px; flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:40px; background:var(--paper);}
 .dh-login-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:36px 34px; width:100%; max-width:360px; box-shadow:0 10px 40px rgba(15,30,61,0.06);}
 .dh-login-title{font-family:'Archivo',sans-serif; font-weight:800; font-size:20px; margin-bottom:4px; color:var(--ink);}
@@ -273,7 +265,11 @@ function LoginScreen({ onLogin }) {
           <button className="dh-btn dh-btn-dark" type="submit" style={{ width: "100%", justifyContent: "center" }} disabled={busy}>
             {busy ? "Signing in..." : "Sign in"}
           </button>
-                  </form>
+          <div className="dh-demo-creds">
+            <b>Demo accounts</b> (password: <span className="dh-mono">password123</span>)<br />
+            juan.admin — Admin · maria.editor — Editor · jose.viewer — Viewer
+          </div>
+        </form>
       </div>
     </div>
   );
