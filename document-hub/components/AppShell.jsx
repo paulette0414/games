@@ -10,7 +10,7 @@ import {
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-.dh-root{
+:root{
   --ink:#0B2A6B; --ink-2:#123A8C; --ink-3:#1A47A3;
   --paper:#F4F8FF; --card:#FFFFFF; --line:#DCE6F7;
   --text:#0F1E3D; --muted:#5C6B8A;
@@ -19,6 +19,8 @@ const CSS = `
   --indigo:#4F46E5; --indigo-bg:#E0E7FF; --indigo-text:#4338CA;
   --slate:#475569; --slate-bg:#E2E8F0; --slate-text:#334155;
   --danger:#DC2626; --danger-bg:#FEE2E2; --danger-text:#B91C1C;
+}
+.dh-root{
   font-family:'Inter',sans-serif; color:var(--text);
   display:flex; height:100vh; background:var(--paper);
 }
@@ -265,7 +267,11 @@ function LoginScreen({ onLogin }) {
           <button className="dh-btn dh-btn-dark" type="submit" style={{ width: "100%", justifyContent: "center" }} disabled={busy}>
             {busy ? "Signing in..." : "Sign in"}
           </button>
-                  </form>
+          <div className="dh-demo-creds">
+            <b>Demo accounts</b> (password: <span className="dh-mono">password123</span>)<br />
+            juan.admin — Admin · maria.editor — Editor · jose.viewer — Viewer
+          </div>
+        </form>
       </div>
     </div>
   );
